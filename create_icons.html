@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head><title>Create Icons</title></head>
+<body>
+<canvas id="canvas16" width="16" height="16"></canvas>
+<canvas id="canvas48" width="48" height="48"></canvas>
+<canvas id="canvas128" width="128" height="128"></canvas>
+<script>
+function drawIcon(canvas) {
+    const ctx = canvas.getContext('2d');
+    const size = canvas.width;
+    
+    // Purple gradient background
+    const gradient = ctx.createLinearGradient(0, 0, size, size);
+    gradient.addColorStop(0, '#667eea');
+    gradient.addColorStop(1, '#764ba2');
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, size, size);
+    
+    // White download arrow
+    ctx.strokeStyle = 'white';
+    ctx.fillStyle = 'white';
+    ctx.lineWidth = size / 16;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    
+    // Arrow shaft
+    ctx.beginPath();
+    ctx.moveTo(size/2, size*0.2);
+    ctx.lineTo(size/2, size*0.65);
+    ctx.stroke();
+    
+    // Arrow head
+    ctx.beginPath();
+    ctx.moveTo(size*0.3, size*0.5);
+    ctx.lineTo(size/2, size*0.7);
+    ctx.lineTo(size*0.7, size*0.5);
+    ctx.stroke();
+    
+    // Download tray
+    ctx.beginPath();
+    ctx.moveTo(size*0.25, size*0.75);
+    ctx.lineTo(size*0.25, size*0.85);
+    ctx.lineTo(size*0.75, size*0.85);
+    ctx.lineTo(size*0.75, size*0.75);
+    ctx.stroke();
+}
+
+['16', '48', '128'].forEach(size => {
+    const canvas = document.getElementById('canvas' + size);
+    drawIcon(canvas);
+    
+    canvas.toBlob(blob => {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'icon' + size + '.png';
+        a.click();
+    });
+});
+
+document.body.innerHTML = '<h1>Icons created! Check your Downloads folder.</h1>';
+</script>
+</body>
+</html>
